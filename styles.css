@@ -1,0 +1,164 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #f0f8ff;
+  background: #0a1625;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 6vw, 4rem) 1rem;
+  background: radial-gradient(ellipse at 15% 0%, #17445b, transparent 65%);
+}
+
+.weather-app {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  background: #102437;
+  border: 1px solid #315168;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.25rem 4rem #020c18a0;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.045em;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: #c3d9e8;
+  font-weight: 600;
+}
+
+select,
+button {
+  min-height: 3rem;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.85rem;
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  color: inherit;
+  background: #0d1c2b;
+  border: 1px solid #547188;
+}
+
+button {
+  border: 1px solid transparent;
+  color: #092731;
+  background: #82e2da;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a5f1e9;
+}
+
+:focus-visible {
+  outline: 3px solid #b7fff8;
+  outline-offset: 3px;
+}
+
+#weather-report {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #315168;
+}
+
+.conditions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.conditions h2,
+.conditions p,
+dd {
+  margin: 0;
+}
+
+.temperature {
+  font-size: clamp(2.75rem, 9vw, 5rem);
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+  font-weight: 650;
+}
+
+.unit {
+  margin-left: 0.2em;
+  color: #9ee8e3;
+  font-size: 0.45em;
+  letter-spacing: normal;
+  vertical-align: super;
+}
+
+#weather-main,
+dt,
+#icon-unavailable {
+  color: #b5cfdf;
+}
+
+.icon-frame {
+  display: grid;
+  flex: none;
+  width: 5.5rem;
+  height: 5.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #1c4055;
+}
+
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.measurements div {
+  padding: 0.85rem;
+  background: #172f43;
+  border-radius: 0.7rem;
+}
+
+dt {
+  font-size: 0.85rem;
+}
+
+dd {
+  margin-top: 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
